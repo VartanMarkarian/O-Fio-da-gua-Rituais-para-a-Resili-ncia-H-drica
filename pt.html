@@ -8,7 +8,56 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>O Fio da Água</title>
+<title>O Fio da Água: Rituais para a Resiliência Hídrica — Intervenção performativa</title>
+
+<meta name="description"
+content="Intervenção performativa de Seila Fernández Arconada sobre as ligações à água em Esposende, com escultura em realidade aumentada no Facho da Bonança, Fão.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://ofiodaagua.xyz/pt.html">
+<link rel="alternate" hreflang="pt" href="https://ofiodaagua.xyz/pt.html">
+<link rel="alternate" hreflang="en" href="https://ofiodaagua.xyz/en.html">
+<link rel="alternate" hreflang="x-default" href="https://ofiodaagua.xyz/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="O Fio da Água">
+<meta property="og:url" content="https://ofiodaagua.xyz/pt.html">
+<meta property="og:title" content="O Fio da Água: Rituais para a Resiliência Hídrica">
+<meta property="og:description" content="Intervenção performativa de Seila Fernández Arconada sobre as ligações à água em Esposende, com escultura em realidade aumentada no Facho da Bonança, Fão.">
+<meta property="og:image" content="https://ofiodaagua.xyz/poster-main.jpg">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1251">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Event",
+"name": "O Fio da Água: Rituais para a Resiliência Hídrica",
+"description": "Intervenção performativa inspirada nas ligações à água em Esposende, com escultura em realidade aumentada no antigo Facho da Bonança.",
+"url": "https://ofiodaagua.xyz/pt.html",
+"inLanguage": "pt",
+"image": ["https://ofiodaagua.xyz/poster-main.jpg", "https://ofiodaagua.xyz/image1.jpg"],
+"startDate": "2026-06-28T17:00:00+01:00",
+"eventStatus": "https://schema.org/EventScheduled",
+"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+"isAccessibleForFree": true,
+"location": {
+"@type": "Place",
+"name": "Antigo Facho da Bonança, junto à Capela de Nossa Senhora da Bonança",
+"address": {
+"@type": "PostalAddress",
+"addressLocality": "Fão, Esposende",
+"addressCountry": "PT"
+}
+},
+"performer": { "@type": "Person", "name": "Seila Fernández Arconada" },
+"organizer": { "@type": "Organization", "name": "Rio Neiva - Associação de Defesa do Ambiente" }
+}
+</script>
 
 <style>
 
@@ -31,8 +80,6 @@ color:#15263d;
 line-height:1.75;
 
 background:
-linear-gradient(rgba(255,255,255,.42),
-rgba(255,255,255,.42)),
 url("background.jpg");
 
 background-size:cover;
@@ -44,7 +91,71 @@ min-height:100vh;
 
 }
 
+.visually-hidden{
+
+position:absolute;
+
+width:1px;
+
+height:1px;
+
+padding:0;
+
+margin:-1px;
+
+overflow:hidden;
+
+clip:rect(0,0,0,0);
+
+white-space:nowrap;
+
+border:0;
+
+}
+
+#bg-canvas{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+display:block;
+
+}
+
+.bg-overlay{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:radial-gradient(ellipse 65% 70% at 50% 50%,
+rgba(255,255,255,.82) 0%,
+rgba(255,255,255,.6) 45%,
+rgba(255,255,255,.25) 75%,
+rgba(255,255,255,.06) 100%);
+
+pointer-events:none;
+
+}
+
 .hero{
+
+position:relative;
+
+z-index:2;
 
 max-width:930px;
 
@@ -572,11 +683,16 @@ height:58px;
 
 <body>
 
+<canvas id="bg-canvas"></canvas>
+<div class="bg-overlay"></div>
+
 <div class="hero">
 
 <div class="kicker">
 INTERVENÇÃO PERFORMATIVA
 </div>
+
+<h1 class="visually-hidden">O Fio da Água: Rituais para a Resiliência Hídrica</h1>
 
 <img
 src="image1.jpg"
@@ -1025,6 +1141,9 @@ desktop.style.transform="translateY(0)";
 }
 
 </script>
+
+<script src="bg-texture.js"></script>
+<script src="water-bg.js"></script>
 
 </body>
 

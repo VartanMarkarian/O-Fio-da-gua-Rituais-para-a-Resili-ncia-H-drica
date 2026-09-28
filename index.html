@@ -8,7 +8,40 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>O Fio da Água</title>
+<title>O Fio da Água — Rituais para a Resiliência Hídrica | Rituals for Water Resilience</title>
+
+<meta name="description"
+content="O Fio da Água: intervenção performativa de Seila Fernández Arconada em Esposende, com realidade aumentada. Performative intervention and AR experience.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://ofiodaagua.xyz/">
+<link rel="alternate" hreflang="pt" href="https://ofiodaagua.xyz/pt.html">
+<link rel="alternate" hreflang="en" href="https://ofiodaagua.xyz/en.html">
+<link rel="alternate" hreflang="x-default" href="https://ofiodaagua.xyz/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="O Fio da Água">
+<meta property="og:url" content="https://ofiodaagua.xyz/">
+<meta property="og:title" content="O Fio da Água — Rituais para a Resiliência Hídrica | Rituals for Water Resilience">
+<meta property="og:description" content="Intervenção performativa de Seila Fernández Arconada em Esposende, com escultura em realidade aumentada. Performative intervention and AR experience.">
+<meta property="og:image" content="https://ofiodaagua.xyz/poster-main.jpg">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1251">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "WebSite",
+"name": "O Fio da Água",
+"url": "https://ofiodaagua.xyz/",
+"inLanguage": ["pt", "en"],
+"description": "Intervenção performativa de Seila Fernández Arconada em Esposende, com escultura em realidade aumentada."
+}
+</script>
 
 <style>
 
@@ -31,8 +64,6 @@ color:#15263d;
 line-height:1.75;
 
 background:
-linear-gradient(rgba(255,255,255,.42),
-rgba(255,255,255,.42)),
 url("background.jpg");
 
 background-size:cover;
@@ -44,7 +75,49 @@ min-height:100vh;
 
 }
 
+#bg-canvas{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+display:block;
+
+}
+
+.bg-overlay{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:radial-gradient(ellipse 65% 70% at 50% 50%,
+rgba(255,255,255,.82) 0%,
+rgba(255,255,255,.6) 45%,
+rgba(255,255,255,.25) 75%,
+rgba(255,255,255,.06) 100%);
+
+pointer-events:none;
+
+}
+
 .hero{
+
+position:relative;
+
+z-index:2;
 
 max-width:930px;
 
@@ -214,6 +287,9 @@ width:100%;
 
 <body>
 
+<canvas id="bg-canvas"></canvas>
+<div class="bg-overlay"></div>
+
 <div class="hero">
 
 <div class="kicker">
@@ -298,6 +374,9 @@ alt="O Fio da Água — Águas Vivas Forum Fest 2026"
 style="margin-bottom:0;">
 
 </div>
+
+<script src="bg-texture.js"></script>
+<script src="water-bg.js"></script>
 
 </body>
 
